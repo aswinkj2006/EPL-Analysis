@@ -1,6 +1,8 @@
-# EPL Analytics Dashboard (2025/26 Season)
+# ⚽ EPL Analytics Dashboard (2025/26 Season)
 
-A premium, interactive English Premier League statistics and scouting dashboard built using the player stats dataset (GW1-35). This application is designed with the official Premier League visual identity, featuring a sleek dark-purple glassmorphic interface, a dynamic tactical Best XI visualizer, a side-by-side player comparison tool with radar charts, and a wonderkid scouting room.
+A premium, interactive scouting dashboard for analyzing the English Premier League using player stats data (GW1-35). This project combines a Python data enrichment pipeline with a beautiful glassmorphic web interface for live tactical visualization and player comparisons.
+
+![EPL Dashboard](https://img.shields.io/badge/EPL-ANALYTICS%20DASHBOARD-37003c?style=for-the-badge) ![Python](https://img.shields.io/badge/PYTHON-3.8+-green?style=for-the-badge&logo=python) ![Chart.js](https://img.shields.io/badge/CHART.JS-v4+-orange?style=for-the-badge&logo=chartdotjs&logoColor=white) ![JavaScript](https://img.shields.io/badge/VANILLA-WEB%20APP-red?style=for-the-badge&logo=javascript&logoColor=yellow)
 
 ---
 
