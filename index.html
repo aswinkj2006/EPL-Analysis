@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPL Stats Dashboard - 2025/26 Season</title>
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Google Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js for Player Comparisons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="pl-logo-container">
+          <svg class="pl-crown-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Simplified crown logo matching Premier League crown shape -->
+            <path d="M50 15L62 38L88 34L74 58L85 85H15L26 58L12 34L38 38L50 15Z" fill="url(#pl-logo-grad)" stroke="#00ff87" stroke-width="3"/>
+            <circle cx="50" cy="85" r="5" fill="#00ff87" />
+            <circle cx="20" cy="85" r="5" fill="#00ff87" />
+            <circle cx="80" cy="85" r="5" fill="#00ff87" />
+            <defs>
+              <linearGradient id="pl-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff007f" />
+                <stop offset="100%" stop-color="#37003c" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="sidebar-title">
+          <h2>EPL STATS</h2>
+          <span class="season-badge">2025/26 Season</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <a href="#rankings" class="menu-item active" data-view="rankings">
+          <span class="material-symbols-outlined">leaderboard</span>
+          <span>Player Rankings</span>
+        </a>
+        <a href="#best-xi" class="menu-item" data-view="best-xi">
+          <span class="material-symbols-outlined">sports_soccer</span>
+          <span>Best XI (4-3-3)</span>
+        </a>
+        <a href="#comparison" class="menu-item" data-view="comparison">
+          <span class="material-symbols-outlined">compare_arrows</span>
+          <span>Player Comparison</span>
+        </a>
+        <a href="#prodigies" class="menu-item" data-view="prodigies">
+          <span class="material-symbols-outlined">workspace_premium</span>
+          <span>Wonderkids</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <p>Data updated up to GW35</p>
+        <div class="api-status">
+          <span class="status-dot"></span>
+          <span>FPL API Connected</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header Stats -->
+      <header class="app-header">
+        <div class="header-welcome">
+          <h1>EPL Analytics Hub</h1>
+          <p>Gameweek 1-35 complete statistical overview and scouting toolkit</p>
+        </div>
+        
+        <!-- KPI Row -->
+        <div class="kpi-container">
+          <div class="kpi-card">
+            <span class="material-symbols-outlined kpi-icon text-green">groups</span>
+            <div class="kpi-details">
+              <span class="kpi-value" id="kpi-total-players">-</span>
+              <span class="kpi-label">Analyzed Players</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="material-symbols-outlined kpi-icon text-pink">sports_score</span>
+            <div class="kpi-details">
+              <span class="kpi-value" id="kpi-top-scorer">-</span>
+              <span class="kpi-label">Top Goalscorer</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="material-symbols-outlined kpi-icon text-cyan">handshake</span>
+            <div class="kpi-details">
+              <span class="kpi-value" id="kpi-top-assister">-</span>
+              <span class="kpi-label">Most Assists</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="material-symbols-outlined kpi-icon text-yellow">shield</span>
+            <div class="kpi-details">
+              <span class="kpi-value" id="kpi-clean-sheets">-</span>
+              <span class="kpi-label">Clean Sheets Leader</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views (Single Page App) -->
+      <div class="content-body">
+        
+        <!-- VIEW 1: PLAYER RANKINGS -->
+        <section id="rankings-view" class="view-section active">
+          <div class="section-header">
+            <div class="section-title">
+              <h2>Player Rankings</h2>
+              <p>Sort, search, and filter players across all 20 Premier League clubs</p>
+            </div>
+            
+            <div class="view-toggles">
+              <button class="toggle-btn active" id="btn-grid-view">
+                <span class="material-symbols-outlined">grid_view</span>
+              </button>
+              <button class="toggle-btn" id="btn-table-view">
+                <span class="material-symbols-outlined">table_rows</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Panel -->
+          <div class="filter-panel card">
+            <div class="filter-row">
+              <div class="filter-group search-group">
+                <label for="search-input">Search Player</label>
+                <div class="input-wrapper">
+                  <span class="material-symbols-outlined search-icon">search</span>
+                  <input type="text" id="search-input" placeholder="e.g. Bukayo Saka, Haaland...">
+                </div>
+              </div>
+              
+              <div class="filter-group">
+                <label for="filter-position">Position</label>
+                <select id="filter-position">
+                  <option value="all">All Positions</option>
+                  <option value="F">Forwards (F)</option>
+                  <option value="M">Midfielders (M)</option>
+                  <option value="D">Defenders (D)</option>
+                  <option value="G">Goalkeepers (G)</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-team">Team</label>
+                <select id="filter-team">
+                  <option value="all">All Teams</option>
+                  <!-- Populated by JavaScript -->
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-sort">Sort By</label>
+                <select id="filter-sort">
+                  <option value="rating">Rating (Highest)</option>
+                  <option value="goals">Goals</option>
+                  <option value="assists">Assists</option>
+                  <option value="goalsAssistsSum">G + A</option>
+                  <option value="minutesPlayed">Minutes Played</option>
+                  <option value="appearances">Appearances</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rankings Content -->
+          <div id="rankings-grid" class="player-grid active">
+            <!-- Populated by JS (Cards) -->
+          </div>
+
+          <div id="rankings-table-container" class="table-container card">
+            <table class="player-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Club</th>
+                  <th>Pos</th>
+                  <th>Age</th>
+                  <th class="sortable" data-sort="goals">Goals</th>
+                  <th class="sortable" data-sort="assists">Assists</th>
+                  <th class="sortable" data-sort="minutesPlayed">Min</th>
+                  <th class="sortable" data-sort="rating">Rating</th>
+                </tr>
+              </thead>
+              <tbody id="rankings-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Pagination -->
+          <div class="pagination-container">
+            <button id="btn-load-more" class="pl-btn-primary">Load More Players</button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: BEST XI -->
+        <section id="best-xi-view" class="view-section">
+          <div class="section-header">
+            <div class="section-title">
+              <h2>Premier League Best XI</h2>
+              <p>The best performing line-up of the season arranged in a tactical 4-3-3 formation</p>
+            </div>
+            
+            <div class="best-xi-stats card">
+              <div class="stat-bubble">
+                <span class="stat-bubble-label">Avg Rating</span>
+                <span class="stat-bubble-val" id="best-xi-avg-rating">8.2</span>
+              </div>
+              <div class="stat-bubble">
+                <span class="stat-bubble-label">Total Goals</span>
+                <span class="stat-bubble-val" id="best-xi-total-goals">45</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pitch-layout-container">
+            <!-- Tactical Football Pitch -->
+            <div class="football-pitch">
+              <!-- Grass texture styling & Lines -->
+              <div class="pitch-lines">
+                <div class="pitch-center-circle"></div>
+                <div class="pitch-center-line"></div>
+                <div class="pitch-penalty-area pitch-top">
+                  <div class="pitch-goal-box"></div>
+                  <div class="pitch-penalty-arc"></div>
+                </div>
+                <div class="pitch-penalty-area pitch-bottom">
+                  <div class="pitch-goal-box"></div>
+                  <div class="pitch-penalty-arc"></div>
+                </div>
+              </div>
+
+              <!-- Players Grid Overlay (4-3-3 Position Placements) -->
+              <div class="pitch-players">
+                
+                <!-- Forwards (Row 1) -->
+                <div class="pitch-row forwards-row">
+                  <div class="pitch-node" id="node-LW" data-pos="LW">
+                    <span class="node-position-label">LW</span>
+                    <!-- Card contents loaded via JS -->
+                  </div>
+                  <div class="pitch-node" id="node-ST" data-pos="ST">
+                    <span class="node-position-label">ST</span>
+                  </div>
+                  <div class="pitch-node" id="node-RW" data-pos="RW">
+                    <span class="node-position-label">RW</span>
+                  </div>
+                </div>
+
+                <!-- Midfielders (Row 2) -->
+                <div class="pitch-row midfielders-row">
+                  <div class="pitch-node" id="node-LCM" data-pos="LCM">
+                    <span class="node-position-label">LCM</span>
+                  </div>
+                  <div class="pitch-node" id="node-CM" data-pos="CM">
+                    <span class="node-position-label">CM</span>
+                  </div>
+                  <div class="pitch-node" id="node-RCM" data-pos="RCM">
+                    <span class="node-position-label">RCM</span>
+                  </div>
+                </div>
+
+                <!-- Defenders (Row 3) -->
+                <div class="pitch-row defenders-row">
+                  <div class="pitch-node" id="node-LB" data-pos="LB">
+                    <span class="node-position-label">LB</span>
+                  </div>
+                  <div class="pitch-node" id="node-LCB" data-pos="LCB">
+                    <span class="node-position-label">LCB</span>
+                  </div>
+                  <div class="pitch-node" id="node-RCB" data-pos="RCB">
+                    <span class="node-position-label">RCB</span>
+                  </div>
+                  <div class="pitch-node" id="node-RB" data-pos="RB">
+                    <span class="node-position-label">RB</span>
+                  </div>
+                </div>
+
+                <!-- Goalkeeper (Row 4) -->
+                <div class="pitch-row goalkeeper-row">
+                  <div class="pitch-node" id="node-GK" data-pos="GK">
+                    <span class="node-position-label">GK</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PLAYER COMPARISON TOOL -->
+        <section id="comparison-view" class="view-section">
+          <div class="section-header">
+            <div class="section-title">
+              <h2>Player Comparison Tool</h2>
+              <p>Compare performance metrics and tactical shapes of any two players</p>
+            </div>
+          </div>
+
+          <!-- Selectors Panel -->
+          <div class="comparison-selectors card">
+            <div class="selector-field">
+              <label for="compare-player-1">Player 1</label>
+              <div class="select-wrapper">
+                <input type="text" id="player-1-search" placeholder="Type to search Player 1..." autocomplete="off">
+                <div class="search-results-dropdown" id="player-1-dropdown"></div>
+              </div>
+            </div>
+            
+            <div class="vs-badge">VS</div>
+
+            <div class="selector-field">
+              <label for="compare-player-2">Player 2</label>
+              <div class="select-wrapper">
+                <input type="text" id="player-2-search" placeholder="Type to search Player 2..." autocomplete="off">
+                <div class="search-results-dropdown" id="player-2-dropdown"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Display -->
+          <div class="comparison-grid" id="comparison-display-area">
+            <!-- Left Player Summary Card -->
+            <div class="compare-player-card card" id="compare-card-1">
+              <div class="empty-state-message">
+                <span class="material-symbols-outlined">person</span>
+                <p>Select Player 1 to start comparison</p>
+              </div>
+            </div>
+
+            <!-- Middle Radar Chart Card -->
+            <div class="compare-radar-card card">
+              <h3>Tactical Profile Comparison</h3>
+              <div class="chart-container">
+                <canvas id="comparison-radar-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Right Player Summary Card -->
+            <div class="compare-player-card card" id="compare-card-2">
+              <div class="empty-state-message">
+                <span class="material-symbols-outlined">person</span>
+                <p>Select Player 2 to start comparison</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Statistical Table -->
+          <div class="compare-details-card card hidden" id="compare-details-panel">
+            <h3>Detailed Metric Comparison</h3>
+            <div class="details-table-wrapper">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th id="comp-header-p1">Player 1</th>
+                    <th>Metric</th>
+                    <th id="comp-header-p2">Player 2</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-tbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PRODIGIES / FUTURE STARS -->
+        <section id="prodigies-view" class="view-section">
+          <div class="section-header">
+            <div class="section-title">
+              <h2>Wonderkids & Future Talents</h2>
+              <p>Top performing players aged **22 or under** (born in 2003 or later)</p>
+            </div>
+          </div>
+
+          <!-- Wonderkids filters -->
+          <div class="filter-panel card">
+            <div class="filter-row">
+              <div class="filter-group">
+                <label for="prodigy-position">Position</label>
+                <select id="prodigy-position">
+                  <option value="all">All Positions</option>
+                  <option value="F">Forwards (F)</option>
+                  <option value="M">Midfielders (M)</option>
+                  <option value="D">Defenders (D)</option>
+                  <option value="G">Goalkeepers (G)</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="prodigy-sort">Sort By</label>
+                <select id="prodigy-sort">
+                  <option value="rating">Rating (Highest)</option>
+                  <option value="goals">Goals</option>
+                  <option value="assists">Assists</option>
+                  <option value="minutesPlayed">Minutes Played</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid of Prodigies -->
+          <div id="prodigies-grid" class="player-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Player Profile Modal Dialog (Details Popup) -->
+  <div class="modal-overlay" id="player-modal">
+    <div class="modal-card card">
+      <button class="modal-close-btn" id="btn-close-modal">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="modal-body" id="player-modal-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Include Player Data Payload -->
+  <script src="data.js"></script>
+  <!-- Main Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
