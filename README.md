@@ -77,5 +77,5 @@ npx serve .
 * `app.js` - Routing, statistical sorting, autocomplete dropdowns, Chart.js loaders, and modal templates.
 * `data.js` - Minified player stats and team metadata database.
 * `data_generator.py` - Ingestion and enrichment script.
-* `premier_league_complete_stats_until35thGameDayOnSeason2025-26.csv` - Ingested database source.
+* `epl_player_stats.csv` - Ingested database source.
 * `README.md` - Documentation.

@@ -9,7 +9,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 print("Starting data generation and enrichment pipeline...")
 
 # Load Kaggle data
-csv_file = 'premier_league_complete_stats_until35thGameDayOnSeason2025-26.csv'
+csv_file = 'epl_player_stats.csv'
 print(f"Reading Kaggle dataset: {csv_file}")
 with open(csv_file, encoding='utf-8', errors='replace') as f:
     df = pd.read_csv(f)
