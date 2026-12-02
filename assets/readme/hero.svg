@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" fill="none">
+  <title>EPL Analytics Dashboard — Premier League Scouting &amp; Best XI</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14011A" />
+      <stop offset="60%" stop-color="#270130" />
+      <stop offset="100%" stop-color="#37003C" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="24" fill="url(#bg)" />
+  <rect x="1" y="1" width="1198" height="418" rx="23" stroke="#5B1266" stroke-width="2" />
+
+  <!-- Left: Identity & Value -->
+  <g transform="translate(64, 66)">
+    <rect x="0" y="0" width="276" height="36" rx="18" fill="#220227" stroke="#00FF87" stroke-opacity="0.7" stroke-width="1.5" />
+    <text x="138" y="24" text-anchor="middle" fill="#00FF87" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700">2025/26 SEASON · 526 PLAYERS</text>
+
+    <text x="0" y="114" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5">EPL Analytics</text>
+
+    <text x="0" y="164" fill="#E4D8E6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="400">Premier League scouting dashboard with 4-3-3 Best XI,</text>
+    <text x="0" y="194" fill="#E4D8E6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="400">Chart.js radar comparisons, and U22 wonderkids room.</text>
+
+    <g transform="translate(0, 236)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700">
+      <rect x="0" y="0" width="144" height="38" rx="10" fill="#220227" stroke="#00FF87" stroke-width="1.5" />
+      <text x="72" y="25" text-anchor="middle" fill="#00FF87">4-3-3 Best XI</text>
+
+      <rect x="158" y="0" width="154" height="38" rx="10" fill="#220227" stroke="#02EFFF" stroke-width="1.5" />
+      <text x="235" y="25" text-anchor="middle" fill="#02EFFF">Chart.js Radar</text>
+
+      <rect x="326" y="0" width="152" height="38" rx="10" fill="#220227" stroke="#FF007F" stroke-width="1.5" />
+      <text x="402" y="25" text-anchor="middle" fill="#FF79B8">FPL Metadata</text>
+    </g>
+  </g>
+
+  <!-- Right: Tactical 4-3-3 Pitch Card -->
+  <g transform="translate(676, 46)">
+    <rect x="0" y="0" width="460" height="328" rx="20" fill="#180220" stroke="#00FF87" stroke-opacity="0.45" stroke-width="2" />
+    <!-- Pitch markings -->
+    <rect x="24" y="24" width="412" height="280" rx="12" fill="#0E2E22" stroke="#00FF87" stroke-opacity="0.5" stroke-width="2" />
+    <line x1="24" y1="164" x2="436" y2="164" stroke="#00FF87" stroke-opacity="0.35" stroke-width="1.5" />
+    <circle cx="230" cy="164" r="34" stroke="#00FF87" stroke-opacity="0.35" stroke-width="1.5" />
+
+    <!-- 4-3-3 Formation Nodes -->
+    <!-- GK -->
+    <circle cx="230" cy="272" r="14" fill="#37003C" stroke="#EBFF00" stroke-width="2.5" />
+    <!-- DEF (4) -->
+    <circle cx="88" cy="218" r="14" fill="#37003C" stroke="#02EFFF" stroke-width="2.5" />
+    <circle cx="182" cy="224" r="14" fill="#37003C" stroke="#02EFFF" stroke-width="2.5" />
+    <circle cx="278" cy="224" r="14" fill="#37003C" stroke="#02EFFF" stroke-width="2.5" />
+    <circle cx="372" cy="218" r="14" fill="#37003C" stroke="#02EFFF" stroke-width="2.5" />
+    <!-- MID (3) -->
+    <circle cx="128" cy="144" r="14" fill="#37003C" stroke="#00FF87" stroke-width="2.5" />
+    <circle cx="230" cy="156" r="14" fill="#37003C" stroke="#00FF87" stroke-width="2.5" />
+    <circle cx="332" cy="144" r="14" fill="#37003C" stroke="#00FF87" stroke-width="2.5" />
+    <!-- FWD (3) -->
+    <circle cx="112" cy="74" r="14" fill="#37003C" stroke="#FF007F" stroke-width="2.5" />
+    <circle cx="230" cy="64" r="14" fill="#37003C" stroke="#FF007F" stroke-width="2.5" />
+    <circle cx="348" cy="74" r="14" fill="#37003C" stroke="#FF007F" stroke-width="2.5" />
+
+    <text x="230" y="298" text-anchor="middle" fill="#E4D8E6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700">BEST XI · 1,200+ MIN FILTER</text>
+  </g>
+</svg>
